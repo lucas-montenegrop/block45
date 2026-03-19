@@ -1,0 +1,280 @@
+:root {
+  --bg-ice: #dce8ff;
+  --bg-lilac: #d7c3ff;
+  --bg-deep: #120f2b;
+  --panel: rgba(248, 244, 255, 0.8);
+  --panel-strong: rgba(255, 255, 255, 0.92);
+  --ink: #19162f;
+  --muted: #655f87;
+  --purple: #8b5cf6;
+  --purple-deep: #5d35d6;
+  --chrome: #78b7ff;
+  --chrome-deep: #3f7fff;
+  --line: rgba(104, 107, 255, 0.22);
+  --glow: 0 24px 60px rgba(58, 82, 196, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(184, 127, 255, 0.5), transparent 28%),
+    radial-gradient(circle at top right, rgba(122, 184, 255, 0.5), transparent 30%),
+    linear-gradient(145deg, #f7f5ff 0%, #dbe9ff 42%, #c7c2ff 100%);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85), transparent 18%),
+    radial-gradient(circle at 80% 10%, rgba(120, 183, 255, 0.35), transparent 24%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.08) 18%,
+      rgba(255, 255, 255, 0.34) 36%,
+      rgba(255, 255, 255, 0.08) 54%,
+      rgba(255, 255, 255, 0.3) 72%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(12px);
+}
+
+.app-shell::before {
+  width: 180px;
+  height: 180px;
+  top: 24px;
+  right: 24px;
+  background: radial-gradient(circle, rgba(129, 94, 248, 0.4), transparent 70%);
+}
+
+.app-shell::after {
+  width: 220px;
+  height: 220px;
+  bottom: 10px;
+  left: -20px;
+  background: radial-gradient(circle, rgba(93, 180, 255, 0.35), transparent 72%);
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Didot", "Baskerville", serif;
+  font-size: clamp(3rem, 8vw, 4.9rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #24104f;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 24px rgba(94, 112, 255, 0.15);
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.nav-tabs {
+  display: inline-flex;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(250, 247, 255, 0.58);
+  box-shadow: var(--glow);
+  backdrop-filter: blur(18px);
+}
+
+.nav-tabs button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(133, 100, 248, 0.18), rgba(111, 183, 255, 0.18));
+  color: #2e235e;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.nav-tabs button:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(133, 100, 248, 0.3), rgba(111, 183, 255, 0.3));
+  box-shadow: 0 12px 20px rgba(93, 114, 233, 0.16);
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 28px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(241, 237, 255, 0.64)),
+    linear-gradient(145deg, rgba(120, 183, 255, 0.12), rgba(139, 92, 246, 0.12));
+  box-shadow:
+    0 18px 40px rgba(66, 66, 120, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-family: "Didot", "Baskerville", serif;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3a2075;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(231, 238, 255, 0.82));
+  color: var(--ink);
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 22px rgba(120, 132, 201, 0.08);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.card input::placeholder {
+  color: #837daa;
+}
+
+.card input:focus,
+.card select:focus {
+  border-color: rgba(93, 53, 214, 0.44);
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 4px rgba(139, 92, 246, 0.12),
+    0 14px 28px rgba(107, 123, 225, 0.14);
+}
+
+.card button {
+  margin-top: 8px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 38%, var(--chrome) 100%);
+  color: white;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 16px 28px rgba(79, 83, 205, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.card button:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: saturate(1.08);
+  box-shadow:
+    0 18px 34px rgba(79, 83, 205, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.status-message,
+.role-message {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #2f2562;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(93, 114, 233, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding-top: 48px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .nav-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .nav-tabs button {
+    flex: 1;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+}
